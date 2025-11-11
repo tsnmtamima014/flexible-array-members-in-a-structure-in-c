@@ -1,0 +1,43 @@
+stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct Student {
+    int id;
+    char name[50];
+    int age;
+};
+int compareByAge(const void* a, const void* b) {
+    const struct Student* studentA = (const struct Student*)a;
+    const struct Student* studentB = (const struct Student*)b;
+    return studentA->age - studentB->age;
+}
+int compareByID(const void* a, const void* b) {
+    const struct Student* studentA = (const struct Student*)a;
+    const struct Student* studentB = (const struct Student*)b;
+    return studentA->id - studentB->id;
+}
+
+void displayStudents(struct Student arr[], int n, const char* sort_key) {
+    printf("\n--- Student Records Sorted by %s ---\n", sort_key);
+    printf("ID\tAge\tName\n");
+    printf("-----------------------------------\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d\t%d\t%s\n", arr[i].id, arr[i].age, arr[i].name);
+    }
+}
+int main() {
+    struct Student students[] = {
+        {103, "Alice", 21},
+        {101, "Bob", 19},
+        {105, "Charlie", 22},
+        {102, "David", 19},
+        {104, "Eve", 20}
+    };
+    int n = sizeof(students) / sizeof(students[0]);
+    qsort(students, n, sizeof(struct Student), compareByAge);
+    displayStudents(students, n, "Age");
+    qsort(students, n, sizeof(struct Student), compareByID);
+    displayStudents(students, n, "ID");
+    
+    return 0;
+}
